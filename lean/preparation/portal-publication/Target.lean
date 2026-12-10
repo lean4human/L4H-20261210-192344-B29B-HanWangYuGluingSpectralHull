@@ -28,6 +28,6 @@ def hanWangYuGluingClaim : Prop :=
       spectrum ℂ ((hanWangYuGlue M θ).map (algebraMap ℝ ℂ)) ⊆
         convexHull ℝ (⋃ i, spectrum ℂ ((M i).A.map (algebraMap ℝ ℂ)))
 
-/-- Refutation of Conjecture 1 by an admissible finite gluing. -/
+/-- Conjecture 1, spectral convex hull containment for every admissible finite gluing. -/
 def wishpool_target_prop : Prop :=
-  ¬ hanWangYuGluingClaim
+  hanWangYuGluingClaim
