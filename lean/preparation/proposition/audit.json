@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A chain with one state has n = 0 and its sole transition entry equals one. An initial distribution can be chosen on every finite nonempty set.",
+      "clause": "finite-column-stochastic-inputs",
+      "conclusion": "The rooted-chain structure gives precisely the matrix data used to form the glued transition matrix and its input spectral sets.",
+      "definitions": "Fin (n + 1) permits any finite nonempty cardinality. Relabel the selected state as zero, and read A v w from column w into row v.",
+      "dependencies": "Definitions 1–2 on pages 5–6 give the matrix convention. Definition 8 on page 10 supplies the selected state for each input.",
+      "hypotheses": "The transition entries are real and nonnegative, and each column sums to one, as required by Definition 1 and Matrix.colStochastic.",
+      "nonvacuity": "The column-stochastic condition admits identity matrices and the strictly positive three-state matrix in the cited disproof.",
+      "quantifiers": "An arbitrary member of the finite family has a finite nonempty state set and one selected state.",
+      "scope_and_credit": "Xuqian Ben Han, Shihao Wang and Chenglong Yu give the definitions in their 2025 article. The target uses them throughout Conjecture 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k is zero the sum is zero. When k is one the sum forces the sole weight to one. Each case is excluded by the premises.",
+      "clause": "finite-family-and-weights",
+      "conclusion": "Each admissible family and weight function leads to the glued matrix whose complex spectrum must satisfy the stated inclusion.",
+      "definitions": "The paper indexes i from one through k. Fin k gives the same finite family in zero-based indexing and its sum runs over those k indices.",
+      "dependencies": "Definition 8 on page 10 specifies one selected state for each input and exactly these two conditions on the weights.",
+      "hypotheses": "Every weight satisfies both strict bounds, and their sum over the entire family equals one. These are the two implication premises.",
+      "nonvacuity": "With k equal to two, the weights one half and one half satisfy the strict bounds and normalization.",
+      "quantifiers": "The claim quantifies over every natural k, every family indexed by Fin k and every real weight function on that index set.",
+      "scope_and_credit": "The article authors define this full family of weighted gluings. The registered quantifiers impose no fixed family size or common matrix size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An input with n equal to zero contributes only its identification with the shared state, and contributes no private state.",
+      "clause": "identified-state-space",
+      "conclusion": "The option of a dependent sum gives a state set in bijection with the disjoint union modulo the identifications of Definition 8.",
+      "definitions": "The Lean none is the shared state. A Lean some value carries the integer index of its chain and its private state, with succ shifting it past zero.",
+      "dependencies": "Definition 8 on page 10 identifies the selected points in the disjoint union. The README expresses the same quotient as a tagged disjoint union.",
+      "hypotheses": "Each input has a selected state by construction, and retaining the chain tag keeps all private states distinct across the inputs.",
+      "nonvacuity": "The identified state is always present in an admissible gluing. Two three-state inputs give four private states and the shared state.",
+      "quantifiers": "For each finite family, take the disjoint collection of states from all chains and identify the entire family of selected states.",
+      "scope_and_credit": "The quotient construction belongs to the original paper. The Option and Fin representation is the formal encoding used in the frozen Target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A chain with no private states only contributes to the shared loop. A private column uses its own chain even when other chains have different sizes.",
+      "clause": "gluing-matrix-entries",
+      "conclusion": "The four Lean branches encode the shared loop, private arrival from the shared state, return to the shared state and private transitions. A cross-chain private entry is zero.",
+      "definitions": "The shared column consists of the weighted sum of the input root loops and each weighted private arrival. A private column keeps the input coefficients for the shared row and its own private rows.",
+      "dependencies": "The entrywise display in Definition 8 on page 10 gives the same cases. The Lean equality transport places the private row index in the column chain when the two tags agree.",
+      "hypotheses": "The input coefficients are nonnegative and each input column sums to one. The chosen weights in the shared column are positive and sum to one.",
+      "nonvacuity": "For equal-weight copies of any three-state chain all four branch forms occur. Private columns retain their column sums, and the shared column is a convex mixture of the input root columns.",
+      "quantifiers": "For each pair of glued row and column states, the entry is determined by which of them is shared and by the chain labels of private states.",
+      "scope_and_credit": "The four entries implement the original authors’ gluing rule for arbitrary admissible inputs. The later counterexample specializes this rule to two identical inputs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Nonreal spectral values are allowed. Real spectral values occur on the real axis, and repeated eigenvalues do not introduce repeated elements into a set.",
+      "clause": "spectral-scalar-fields",
+      "conclusion": "The left side is the complex spectral set of the glued matrix. The right side is the real convex hull in the complex plane of all the complex input spectral sets.",
+      "definitions": "Entrywise algebraMap ℝ ℂ interprets each real transition matrix as a complex matrix. The convex hull is formed over ℝ in the real vector space ℂ.",
+      "dependencies": "Conjecture 1 on page 17 specifies the complex plane. The README fixes the scalar extension and hull field, matching the Mathlib spectrum and convexHull calls.",
+      "hypotheses": "The matrices are finite and square over the reals, so the scalar change yields the complex matrices used to read all their eigenvalues.",
+      "nonvacuity": "The complex spectrum of a one-state input with transition entry one is the singleton containing one, and its real convex hull is the same singleton.",
+      "quantifiers": "For every admissible gluing and each input chain, spectral values are considered over the same complex scalar field.",
+      "scope_and_credit": "The complex-plane reading follows the original conjecture. The frozen Lean expression makes the scalar fields explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single eigenvalue outside the hull refutes this universal inclusion. The conjecture itself applies to all complex eigenvalues without a unit-modulus restriction.",
+      "clause": "universal-spectral-inclusion",
+      "conclusion": "The subset direction starts at the glued spectrum and ends at the real convex hull of the union of the complex input spectra.",
+      "definitions": "The indexed union collects the spectral sets of all the input matrices. The convex hull is taken after forming that union.",
+      "dependencies": "The original statement is Conjecture 1 on page 17. The underlying chain and weight definitions occur in Definitions 1–2 and 8 on pages 5–6 and 10.",
+      "hypotheses": "The only premises are the column-stochastic rooted inputs and the weight restrictions of Definition 8.",
+      "nonvacuity": "The cited fixed result uses two equal-weight three-state inputs and a glued eigenvalue of four ninths, below the input hull’s real-part lower bound of one half.",
+      "quantifiers": "For all admissible k, families and real weights, every member of the glued complex spectrum must lie in the indicated hull.",
+      "scope_and_credit": "Han, Wang and Yu propose this universal claim in §4.3. The subsequent TrureTuring result is credited for the disproof of this exact claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive registration accommodates a disproof by a valid gluing witness whose eigenvalue falls outside the input hull.",
+      "clause": "registration-direction",
+      "conclusion": "The target asserts the positive inclusion from the original conjecture. A solution that supplies its negation gives a disproof.",
+      "definitions": "The last definition sets wishpool_target_prop to hanWangYuGluingClaim. This alias imports all of the preceding gluing and spectral definitions.",
+      "dependencies": "The frozen README expressly says the target is the universal conjecture. The frozen Lean alias and the fixed Solution declaration agree with that direction.",
+      "hypotheses": "The registered proposition inherits the same admissibility premises through the alias, with arbitrary chain sizes and real weights.",
+      "nonvacuity": "The certified witness uses admissible weights and rooted matrices, so the negative answer addresses the stated universal conjecture.",
+      "quantifiers": "The single registered proposition unfolds to the universally quantified family and weight claim audited above.",
+      "scope_and_credit": "The source credit is the original conjecture by Han, Wang and Yu. The cited upstream result is recorded separately as a subsequent resolution.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0d74d6f8b3ca110edceda633b88e5d51ce67d3a6aa830b7d16af9582df89c648",
+  "repository": "lean4human/L4H-20261210-192344-B29B-HanWangYuGluingSpectralHull",
+  "reviewer_operation": "site-review-QWEhKOtKgZZ3JVUa-5vpMNcj47AxkO3W_3vEub305N0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The article’s Conjecture 1 is one universal assertion about the full spectrum of a finite θ-gluing. Definitions 1–2 govern column stochasticity and Definition 8 supplies the selected states, normalized strict weights, state quotient and all gluing entries. The seven clause pairs check these inputs, the two scalar fields, the direction of the spectral inclusion and the positive Lean registration against both frozen files. The earlier unit-modulus discussion is motivation in §4.3. The conjecture’s own sentence covers all eigenvalues. The separate stationary-distribution and hitting-time or cover-time research directions have their own source coordinates in the review evidence.",
+  "source_digest": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe",
+  "target_id": "proposition"
+}

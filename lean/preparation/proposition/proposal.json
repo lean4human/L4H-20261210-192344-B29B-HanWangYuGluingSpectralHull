@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Each $A_i$ is a real column-stochastic matrix on a finite nonempty state set $S_i$. Its entries are nonnegative, every column sums to one, and $(A_i)_{vw}$ is the transition probability from $w$ to $v$.",
+      "id": "finite-column-stochastic-inputs",
+      "lean_fragment": "structure HanWangYuRootedChain where\n  n : ℕ\n  A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ\n  stochastic : A ∈ Matrix.colStochastic ℝ (Fin (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $M_i=(S_i,A_i)$, $1\\leq i\\leq k$, be finite Markov chains, each with a selected state $r_i$. For weights $0<\\theta_i<1$ with $\\sum_i\\theta_i=1$, form their $\\theta$-gluing $M=(S,A)$ by identifying the selected states, as in Definition 8.",
+      "id": "finite-family-and-weights",
+      "lean_fragment": "  ∀ (k : ℕ) (M : Fin k → HanWangYuRootedChain) (θ : Fin k → ℝ),\n    (∀ i, 0 < θ i ∧ θ i < 1) → ∑ i, θ i = 1 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Relabel the selected states as $r_i$ and the other states as disjoint tagged copies. The glued state set is\n$$S=\\{r\\}\\sqcup\\bigsqcup_i\\bigl(\\{i\\}\\times(S_i\\setminus\\{r_i\\})\\bigr).$$",
+      "id": "identified-state-space",
+      "lean_fragment": "def hanWangYuGlue {k : ℕ} (M : Fin k → HanWangYuRootedChain) (θ : Fin k → ℝ) :\n    Matrix (Option (Σ i, Fin (M i).n)) (Option (Σ i, Fin (M i).n)) ℝ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The gluing matrix is given by the following entries for private states $v\\ne r_i$ and $w\\ne r_j$.\n$$\n\\begin{aligned}\nA_{rr}&=\\sum_i\\theta_i(A_i)_{r_i r_i},\\\\\nA_{(i,v),r}&=\\theta_i(A_i)_{v r_i},\\\\\nA_{r,(j,w)}&=(A_j)_{r_j w},\\\\\nA_{(i,v),(j,w)}&=\\begin{cases}\n(A_i)_{vw}&i=j,\\\\\n0&i\\ne j.\n\\end{cases}\n\\end{aligned}\n$$",
+      "id": "gluing-matrix-entries",
+      "lean_fragment": "  fun x y => match x, y with\n    | none, none => ∑ i, θ i * (M i).A 0 0\n    | some ⟨i, v⟩, none => θ i * (M i).A v.succ 0\n    | none, some ⟨j, w⟩ => (M j).A 0 w.succ\n    | some ⟨i, v⟩, some ⟨j, w⟩ => if h : i = j then (M j).A (h ▸ v).succ w.succ else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Spectra are taken over $\\mathbb C$ by interpreting all real entries as complex numbers. The convex hull is taken over $\\mathbb R$ in the complex plane.",
+      "id": "spectral-scalar-fields",
+      "lean_fragment": "      spectrum ℂ ((hanWangYuGlue M θ).map (algebraMap ℝ ℂ)) ⊆\n        convexHull ℝ (⋃ i, spectrum ℂ ((M i).A.map (algebraMap ℝ ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Decide the conjecture that every complex eigenvalue of $A$ lies in the convex hull of the eigenvalues of all the input matrices:\n$$\n\\operatorname{Spec}_{\\mathbb C}(A)\\subseteq\n\\operatorname{conv}_{\\mathbb R}\\left(\\bigcup_{i=1}^k\\operatorname{Spec}_{\\mathbb C}(A_i)\\right).\n$$",
+      "id": "universal-spectral-inclusion",
+      "lean_fragment": "def hanWangYuGluingClaim : Prop :=\n  ∀ (k : ℕ) (M : Fin k → HanWangYuRootedChain) (θ : Fin k → ℝ),\n    (∀ i, 0 < θ i ∧ θ i < 1) → ∑ i, θ i = 1 →\n      spectrum ℂ ((hanWangYuGlue M θ).map (algebraMap ℝ ℂ)) ⊆\n        convexHull ℝ (⋃ i, spectrum ℂ ((M i).A.map (algebraMap ℝ ℂ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target is this universal conjecture. A proof or a counterexample decides it.",
+      "id": "registration-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  hanWangYuGluingClaim",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f61c1d5e04519f462d4c6ddf9136e362e735654a",
+  "reading": {
+    "en": {
+      "contribution": "The registered Lean proposition states the complete universal inclusion for the finite weighted gluing of Definition 8. The separately cited counterexample decides the conjecture by disproof.",
+      "credit": "Xuqian Ben Han, Shihao Wang and Chenglong Yu proposed Conjecture 1 in their 2025 Mathematics article. The fixed TrureTuring declaration by the subsequent project records the disproof.",
+      "motivation": "The paper studies how identifying selected states changes the transition matrix of a finite Markov chain. Conjecture 1 asks whether the input spectra bound the glued spectrum by their real convex hull.",
+      "statement": "Let $M_i=(S_i,A_i)$, $1\\leq i\\leq k$, be finite Markov chains, each with a selected state $r_i$. For weights $0<\\theta_i<1$ with $\\sum_i\\theta_i=1$, form their $\\theta$-gluing $M=(S,A)$ by identifying the selected states, as in Definition 8.\n\nDecide the conjecture that every complex eigenvalue of $A$ lies in the convex hull of the eigenvalues of all the input matrices:\n$$\n\\operatorname{Spec}_{\\mathbb C}(A)\\subseteq\n\\operatorname{conv}_{\\mathbb R}\\left(\\bigcup_{i=1}^k\\operatorname{Spec}_{\\mathbb C}(A_i)\\right).\n$$\nThe Lean target is this universal conjecture. A proof or a counterexample decides it.",
+      "title": "Spectral convex hull conjecture for glued Markov chains"
+    },
+    "zh": {
+      "contribution": "Lean 按定义 8 表述有限马尔可夫链的带权粘合，并登记完整的全称谱包含命题。另有固定上游反例否证该猜想。",
+      "credit": "猜想 1 出自 Xuqian Ben Han、Shihao Wang 和 Chenglong Yu 署名的 2025 年《Mathematics》论文。后续否证归功于所引 TrureTuring 固定声明。",
+      "motivation": "论文考察识别选定状态后转移矩阵的变化。猜想 1 问所有输入谱的实凸包能否约束粘合后的整个复谱。",
+      "statement": "设 $M_i=(S_i,A_i)$（$1\\leq i\\leq k$）为有限马尔可夫链，每条链有一个选定状态 $r_i$。给定权重 $0<\\theta_i<1$ 且 $\\sum_i\\theta_i=1$，按照定义 8 将各选定状态识别为同一状态，形成 $\\theta$-粘合链 $M=(S,A)$。\n\n判定下列猜想是否成立：$A$ 的每个复特征值都位于各输入矩阵特征值的凸包内，即\n$$\n\\operatorname{Spec}_{\\mathbb C}(A)\\subseteq\n\\operatorname{conv}_{\\mathbb R}\\left(\\bigcup_{i=1}^k\\operatorname{Spec}_{\\mathbb C}(A_i)\\right).\n$$\nLean 目标为这一全称猜想，可通过证明或反例判定。",
+      "title": "粘合马尔可夫链的谱凸包猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-192344-B29B-HanWangYuGluingSpectralHull",
+  "review_scope": {
+    "boundary_cases": "The weight conditions rule out empty and one-chain families and exclude weights zero and one. Singleton input state sets are allowed. The spectral inclusion is a set statement and does not track multiplicities.",
+    "correspondence": {
+      "conclusion": "The complex spectrum of the glued matrix is contained in the real convex hull of the union of all complex input spectra, with each real matrix interpreted entrywise over the complex numbers.",
+      "correspondence": "Relabel each selected state as zero and tag each remaining state by its chain index. The option of this tagged sum represents the identified state set, and its four matrix cases implement Definition 8.",
+      "definitions": "Definitions 1–2 on printed pages 5–6 set the finite column-to-row convention. Definition 8 on printed page 10 specifies the identified state, admissible weights and the entrywise gluing rule.",
+      "hypotheses": "Every input is a finite nonempty real column-stochastic chain with one selected state. Every real weight lies strictly between zero and one and the finite sum of the weights is one.",
+      "reviewer": "site-review-QWEhKOtKgZZ3JVUa-5vpMNcj47AxkO3W_3vEub305N0",
+      "scope": "The registered proposition is the full claim in Conjecture 1. The Article’s peripheral-eigenvalue discussion motivates the conjecture, whose own statement concerns all eigenvalues. The subsequent fixed upstream result supplies the disproof.",
+      "source_statement": "Conjecture 1 in §4.3 on printed page 17 of the published article asks for the glued spectrum to lie in the convex hull of all input spectra in the complex plane."
+    },
+    "dependencies": "Definitions 1–2 and 8 specify the mathematical inputs, and Conjecture 1 specifies the conclusion. The target imports Mathlib for column stochasticity, finite sums, spectra and real convex hulls.",
+    "domains": "The family is indexed by Fin k. Each nonempty input state set is represented by Fin (n + 1), and the glued state set is the option of a finite dependent sum. Real entries are mapped into the complex field for the spectra.",
+    "nonvacuity": "For two inputs, the real weights one half and one half satisfy both weight conditions. Finite chains with those weights exist, including both the singleton inputs and the certified three-state counterexample inputs.",
+    "preparer": "site-publication-f61c1d5e04519f462d4c6ddf9136e362e735654a",
+    "reviewer": "site-review-QWEhKOtKgZZ3JVUa-5vpMNcj47AxkO3W_3vEub305N0",
+    "source_sha256": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe",
+    "target_digest": "450611b9a7d260768c1e81fa5dd45b13e464ac5ee595423365f9495c1f32b60c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "X. B. Han",
+      "S. Wang",
+      "C. Yu"
+    ],
+    "locator": "Conjecture 1, §4.3, p. 17. The gluing rule and its weight conditions are in Definition 8, p. 10.",
+    "path": "README.md",
+    "prior_credit": "The pinned TrureTuring declaration D5.S3.Quantum.Matrix.HanWangYuGluingSpectrumRefutation.result refutes the full conjecture using two identical three-state column-stochastic chains glued with equal weights. The glued matrix has eigenvalue four ninths, and every input eigenvalue has real part at least one half. The upstream revision is 5f1bb01d92f79c036c93b564d2a7931573620ef4. The dossier reports a literature search under issue #19143. Completeness and priority remain unverified.",
+    "revision": "f61c1d5e04519f462d4c6ddf9136e362e735654a",
+    "sha256": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe"
+  },
+  "source_digest": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe",
+  "sources": {
+    "README.md": {
+      "sha256": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped BigOperators\n\n/-- A Markov chain `M_i = (S_i, A_i)` with the fixed point `v_0^i`: states `Fin (n + 1)` with `v_0^i = 0`, and\n`A v w` the transition probability from `w` to `v` (column stochastic, as in the source). -/\nstructure HanWangYuRootedChain where\n  n : ℕ\n  A : Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ\n  stochastic : A ∈ Matrix.colStochastic ℝ (Fin (n + 1))\n\n/-- Definition 8, the `θ`-gluing: `a_vw = a^i_vw` for `v ∈ S_i`, `w ∈ S_i ∖ {v_0}`; `a_vw = θ_i a^i_vw` for\n`v ∈ S_i ∖ {v_0}`, `w = v_0`; `a_{v_0 v_0} = Σ_i θ_i a^i_{v_0 v_0}`; and `0` otherwise. -/\ndef hanWangYuGlue {k : ℕ} (M : Fin k → HanWangYuRootedChain) (θ : Fin k → ℝ) :\n    Matrix (Option (Σ i, Fin (M i).n)) (Option (Σ i, Fin (M i).n)) ℝ :=\n  fun x y => match x, y with\n    | none, none => ∑ i, θ i * (M i).A 0 0\n    | some ⟨i, v⟩, none => θ i * (M i).A v.succ 0\n    | none, some ⟨j, w⟩ => (M j).A 0 w.succ\n    | some ⟨i, v⟩, some ⟨j, w⟩ => if h : i = j then (M j).A (h ▸ v).succ w.succ else 0\n\n/-- Conjecture 1: \"Glue Markov chains `M_i = (S_i, A_i)` to a Markov chain `M = (S, A)`, then all the eigenvalues\nof `A` lie in the convex hull of the eigenvalues of all `A_i` on the complex plane.\" -/\ndef hanWangYuGluingClaim : Prop :=\n  ∀ (k : ℕ) (M : Fin k → HanWangYuRootedChain) (θ : Fin k → ℝ),\n    (∀ i, 0 < θ i ∧ θ i < 1) → ∑ i, θ i = 1 →\n      spectrum ℂ ((hanWangYuGlue M θ).map (algebraMap ℝ ℂ)) ⊆\n        convexHull ℝ (⋃ i, spectrum ℂ ((M i).A.map (algebraMap ℝ ℂ)))\n\n/-- Conjecture 1, spectral convex hull containment for every admissible finite gluing. -/\ndef wishpool_target_prop : Prop :=\n  hanWangYuGluingClaim\n",
+    "state": "preparing",
+    "target_digest": "450611b9a7d260768c1e81fa5dd45b13e464ac5ee595423365f9495c1f32b60c"
+  },
+  "target_id": "proposition"
+}
