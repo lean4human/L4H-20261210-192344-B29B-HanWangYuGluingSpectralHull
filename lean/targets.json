@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-192344-B29B-HanWangYuGluingSpectralHull",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $M_i=(S_i,A_i)$, $1\\leq i\\leq k$, be finite Markov chains, each with a selected state $r_i$. For weights $0<\\theta_i<1$ with $\\sum_i\\theta_i=1$, form their $\\theta$-gluing $M=(S,A)$ by identifying the selected states, as in Definition 8.\n\nDecide the conjecture that every complex eigenvalue of $A$ lies in the convex hull of the eigenvalues of all the input matrices:\n$$\n\\operatorname{Spec}_{\\mathbb C}(A)\\subseteq\n\\operatorname{conv}_{\\mathbb R}\\left(\\bigcup_{i=1}^k\\operatorname{Spec}_{\\mathbb C}(A_i)\\right).\n$$\nThe Lean target asks for a counterexample to this universal conjecture.",
+          "title": "Spectral convex hull conjecture for glued Markov chains",
+          "value": "The conjecture asks whether identifying selected states of Markov chains constrains the spectrum of the resulting transition matrix by the input spectra. A counterexample determines the limits of such spectral localization."
+        },
+        "zh": {
+          "statement": "设 $M_i=(S_i,A_i)$（$1\\leq i\\leq k$）为有限马尔可夫链，每条链有一个选定状态 $r_i$。给定权重 $0<\\theta_i<1$ 且 $\\sum_i\\theta_i=1$，按照定义 8 将各选定状态识别为同一状态，形成 $\\theta$-粘合链 $M=(S,A)$。\n\n判定下列猜想是否成立：$A$ 的每个复特征值都位于各输入矩阵特征值的凸包内，即\n$$\n\\operatorname{Spec}_{\\mathbb C}(A)\\subseteq\n\\operatorname{conv}_{\\mathbb R}\\left(\\bigcup_{i=1}^k\\operatorname{Spec}_{\\mathbb C}(A_i)\\right).\n$$\nLean 目标要求给出这一全称猜想的反例。",
+          "title": "粘合马尔可夫链的谱凸包猜想",
+          "value": "该猜想考察将马尔可夫链的选定状态识别为同一状态后，所得转移矩阵的谱能否由输入矩阵的谱约束。反例说明这种谱定位结论的适用边界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "X. B. Han",
+          "S. Wang",
+          "C. Yu"
+        ],
+        "locator": "Conjecture 1, §4.3, p. 17 (gluing in Definition 8, p. 10). “Glue Markov chains M_i = (S_i, A_i) to a Markov chain M = (S, A), then all the eigenvalues of A lie in the convex hull of the eigenvalues of all A_i on the complex plane.”",
+        "path": "README.md",
+        "prior_credit": "The fixed TrureTuring declaration D5.S3.Quantum.Matrix.HanWangYuGluingSpectrumRefutation.result proves the negation of the entire conjecture using two identical three-state column-stochastic chains with equal weights. Their gluing has eigenvalue 4/9, while both input spectra lie in the half-plane Re z ≥ 1/2. The upstream revision is 5f1bb01d92f79c036c93b564d2a7931573620ef4. The dossier reports prior literature screening under issue #19143, with completeness and priority unverified.",
+        "revision": "b2eaa603b5d77e0142166b765b7679cdf9ea7b74",
+        "sha256": "8bcd7c8957599a9fdc57f987f7c0b2fd72379becdb41431f9053fd60dc3f616b"
+      },
+      "state": "preparing",
+      "target_digest": "c930d159b201c14ffd57de10a5ef4e9b00cb2ccb9aaf482cf68c2ba90489af8d"
+    }
+  }
 }
