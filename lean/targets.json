@@ -24,6 +24,30 @@
           "value": "该猜想考察对每一种合规的粘合，所得转移矩阵的特征值是否都位于所有输入特征值在复平面中的实凸包内。只需一个合规反例即可否证这一全称包含命题。"
         }
       },
+      "review": {
+        "boundary_cases": "The weight conditions rule out empty and one-chain families and exclude weights zero and one. Singleton input state sets are allowed. The spectral inclusion is a set statement and does not track multiplicities.",
+        "correspondence": {
+          "conclusion": "The complex spectrum of the glued matrix is contained in the real convex hull of the union of all complex input spectra, with each real matrix interpreted entrywise over the complex numbers.",
+          "correspondence": "Relabel each selected state as zero and tag each remaining state by its chain index. The option of this tagged sum represents the identified state set, and its four matrix cases implement Definition 8.",
+          "definitions": "Definitions 1–2 on printed pages 5–6 set the finite column-to-row convention. Definition 8 on printed page 10 specifies the identified state, admissible weights and the entrywise gluing rule.",
+          "hypotheses": "Every input is a finite nonempty real column-stochastic chain with one selected state. Every real weight lies strictly between zero and one and the finite sum of the weights is one.",
+          "reviewer": "site-review-QWEhKOtKgZZ3JVUa-5vpMNcj47AxkO3W_3vEub305N0",
+          "scope": "The registered proposition is the full claim in Conjecture 1. The Article’s peripheral-eigenvalue discussion motivates the conjecture, whose own statement concerns all eigenvalues. The subsequent fixed upstream result supplies the disproof.",
+          "source_statement": "Conjecture 1 in §4.3 on printed page 17 of the published article asks for the glued spectrum to lie in the convex hull of all input spectra in the complex plane."
+        },
+        "dependencies": "Definitions 1–2 and 8 specify the mathematical inputs, and Conjecture 1 specifies the conclusion. The target imports Mathlib for column stochasticity, finite sums, spectra and real convex hulls.",
+        "domains": "The family is indexed by Fin k. Each nonempty input state set is represented by Fin (n + 1), and the glued state set is the option of a finite dependent sum. Real entries are mapped into the complex field for the spectra.",
+        "evidence": {
+          "audit_sha256": "5bdc7cf79828487c07273fda7abfcc347187c79c20cf778d194240065ccf82ae",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0d74d6f8b3ca110edceda633b88e5d51ce67d3a6aa830b7d16af9582df89c648"
+        },
+        "nonvacuity": "For two inputs, the real weights one half and one half satisfy both weight conditions. Finite chains with those weights exist, including both the singleton inputs and the certified three-state counterexample inputs.",
+        "preparer": "site-publication-f61c1d5e04519f462d4c6ddf9136e362e735654a",
+        "reviewer": "site-review-QWEhKOtKgZZ3JVUa-5vpMNcj47AxkO3W_3vEub305N0",
+        "source_sha256": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe",
+        "target_digest": "450611b9a7d260768c1e81fa5dd45b13e464ac5ee595423365f9495c1f32b60c"
+      },
       "source": {
         "authors": [
           "X. B. Han",
@@ -36,7 +60,7 @@
         "revision": "f61c1d5e04519f462d4c6ddf9136e362e735654a",
         "sha256": "9afa48cd1b9b2268f28e0163f71e9f38676ade44e252fa7098b3b30383facffe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "450611b9a7d260768c1e81fa5dd45b13e464ac5ee595423365f9495c1f32b60c"
     }
   }
