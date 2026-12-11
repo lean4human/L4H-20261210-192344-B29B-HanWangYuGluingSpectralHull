@@ -9,4 +9,10 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
   intro k M θ hθ hs
   let M' : Fin k → HanWangYuRootedChain := fun i =>
     ⟨(M i).n, (M i).A, (M i).stochastic⟩
+  have hglue :
+      hanWangYuGlue M' θ =
+        D5.S3.Quantum.Matrix.HanWangYuGluingSpectrumRefutation.glue M θ := by
+    funext x y
+    rcases x with _ | ⟨i, v⟩ <;> rcases y with _ | ⟨j, w⟩ <;> rfl
+  rw [← hglue]
   exact h k M' θ hθ hs
